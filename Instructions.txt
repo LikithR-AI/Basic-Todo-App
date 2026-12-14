@@ -1,0 +1,171 @@
+# Project: TaskFlow – Simple Full-Stack Todo Application
+
+Act as a professional Python Full-Stack Developer. Build a complete, beginner-friendly Todo Management Web Application named **TaskFlow**.
+
+## 1. Technology Stack
+
+Frontend:
+- HTML5
+- CSS3
+- Bootstrap 5
+- Bootstrap Icons
+- JavaScript (vanilla JS)
+
+Backend:
+- Python 3
+- Flask
+- Flask-SQLAlchemy
+
+Database:
+- SQLite
+
+## 2. Core Features
+
+Implement the following features:
+
+1. Add a new task.
+2. View all tasks.
+3. Edit existing tasks.
+4. Delete tasks.
+5. Mark tasks as completed.
+6. Mark completed tasks as pending.
+7. Display task creation date.
+8. Filter tasks:
+   - All Tasks
+   - Pending Tasks
+   - Completed Tasks
+9. Display task statistics:
+   - Total Tasks
+   - Completed Tasks
+   - Pending Tasks
+
+## 3. Frontend Design
+
+Create a modern, clean, responsive dashboard.
+
+Design requirements:
+- Use Bootstrap 5.
+- Use a minimal and professional UI.
+- Use a light background.
+- Use a primary blue accent color.
+- Use Bootstrap cards for task containers.
+- Use badges to indicate task status.
+- Use Bootstrap Icons.
+- Add hover effects to buttons and cards.
+- Make the application responsive on desktop, tablet and mobile.
+
+Dashboard layout:
+
+Header:
+- Application name: TaskFlow
+- Navigation links
+- Simple application branding.
+
+Main section:
+- Welcome heading: "Manage Your Tasks"
+- Short description.
+- Task statistics displayed in three cards.
+- Add Task button.
+- Task list with task title, description, creation date and status.
+- Edit, Delete and Complete buttons.
+
+Add Task:
+- Display a Bootstrap modal.
+- Include task title and description fields.
+- Validate required fields.
+
+Edit Task:
+- Allow users to update task title and description.
+
+## 4. Backend Functionality
+
+Use Flask to implement the following routes:
+
+- GET / : Display the dashboard.
+- POST /add : Add a new task.
+- POST /edit/<int:task_id> : Update an existing task.
+- POST /delete/<int:task_id> : Delete a task.
+- POST /complete/<int:task_id> : Toggle task completion.
+- GET /filter/<status> : Filter tasks by status.
+
+Use Flask-SQLAlchemy for database operations.
+
+Create a Task model with:
+- id: Integer, primary key.
+- title: String, required.
+- description: Text, optional.
+- completed: Boolean, default False.
+- created_at: DateTime, automatically generated.
+
+## 5. Project Structure
+
+Create the following folder structure:
+
+taskflow/
+│
+├── app.py
+├── models.py
+├── requirements.txt
+├── config.py
+│
+├── instance/
+│   └── tasks.db
+│
+├── templates/
+│   ├── base.html
+│   ├── index.html
+│   └── edit.html
+│
+└── static/
+    ├── css/
+    │   └── style.css
+    └── js/
+        └── script.js
+
+## 6. Code Quality Requirements
+
+- Write clean and readable Python code.
+- Follow Flask best practices.
+- Use separate files for models, configuration and application logic.
+- Use Jinja2 templates.
+- Use Flask flash messages for success and error notifications.
+- Implement server-side form validation.
+- Use POST requests for all data-changing operations.
+- Use SQLAlchemy ORM instead of raw SQL.
+- Add appropriate error handling.
+- Prevent users from submitting empty task titles.
+- Use url_for() for URL generation.
+- Do not duplicate code unnecessarily.
+
+## 7. Database Requirements
+
+- Automatically create the SQLite database if it does not exist.
+- Ensure tasks persist after restarting Flask.
+- Handle database initialization properly.
+
+## 8. Execution Instructions
+
+Generate all required project files with complete working code.
+
+Create a requirements.txt containing all required dependencies.
+
+Provide instructions to:
+1. Create a Python virtual environment.
+2. Activate the virtual environment.
+3. Install dependencies.
+4. Initialize the database.
+5. Run the Flask application.
+6. Open the application in a browser.
+
+## 9. Important Instructions
+
+- Do not use React, Angular, Vue or Node.js.
+- Do not use a separate REST API.
+- Do not use MongoDB or external databases.
+- Keep the project beginner-friendly.
+- Do not leave TODO comments or placeholder implementations.
+- Ensure every button and feature actually works.
+- Test the complete CRUD functionality.
+- Generate the entire project, not just an explanation.
+
+Start by creating the project structure, then implement the backend, database, frontend and styling. Finally, verify that the application runs successfully.

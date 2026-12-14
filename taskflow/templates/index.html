@@ -1,0 +1,190 @@
+{% extends "base.html" %} {% block title %}TaskFlow — Dashboard{% endblock %} {% block content %}
+<section class="hero-grid">
+    <div class="hero-copy">
+        <p class="eyebrow">MY WORKSPACE / <span id="currentDate"></span></p>
+        <h1>GET THINGS<br /><span>DONE.</span></h1>
+        <p class="hero-subtitle">Less planning. More doing.</p>
+    </div>
+    <aside class="hero-action">
+        <div class="hero-counter">
+            <span>ON THE BOARD</span>
+            <strong>{{ total_tasks }}</strong>
+        </div>
+        <button
+            class="brutal-btn brutal-btn-lime hero-add"
+            type="button"
+            data-bs-toggle="modal"
+            data-bs-target="#addTaskModal"
+        >
+            <i class="bi bi-plus-lg"></i>
+            Add Task
+        </button>
+    </aside>
+</section>
+
+<section class="stats-grid" aria-label="Task statistics">
+    <article class="stat-card stat-total">
+        <div>
+            <p>TOTAL TASKS</p>
+            <strong>{{ total_tasks }}</strong>
+        </div>
+        <i class="bi bi-grid-3x3-gap-fill"></i>
+    </article>
+    <article class="stat-card stat-complete">
+        <div>
+            <p>COMPLETED</p>
+            <strong>{{ completed_tasks }}</strong>
+        </div>
+        <i class="bi bi-check-circle-fill"></i>
+    </article>
+    <article class="stat-card stat-pending">
+        <div>
+            <p>STILL TO DO</p>
+            <strong>{{ pending_tasks }}</strong>
+        </div>
+        <i class="bi bi-arrow-up-right-circle-fill"></i>
+    </article>
+</section>
+
+<section class="task-board">
+    <div class="board-heading">
+        <div>
+            <p class="eyebrow">ACTIVE VIEW</p>
+            <h2>YOUR TASK BOARD</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Task filters">
+            <a
+                href="{{ url_for('filter_tasks', status='all') }}"
+                class="filter-link {{ 'active' if active_filter == 'all' else '' }}"
+                >ALL TASKS</a
+            >
+            <a
+                href="{{ url_for('filter_tasks', status='pending') }}"
+                class="filter-link {{ 'active' if active_filter == 'pending' else '' }}"
+                >IN PROGRESS</a
+            >
+            <a
+                href="{{ url_for('filter_tasks', status='completed') }}"
+                class="filter-link {{ 'active' if active_filter == 'completed' else '' }}"
+                >COMPLETED</a
+            >
+        </div>
+    </div>
+
+    <div class="task-list">
+        {% for task in tasks %}
+        <article class="task-card {{ 'task-completed' if task.completed else '' }}">
+            <div class="task-status-strip">
+                {% if task.completed %}
+                <i class="bi bi-check-lg"></i>
+                {% else %}
+                <i class="bi bi-circle"></i>
+                {% endif %}
+            </div>
+            <div class="task-main">
+                <div class="task-meta-row">
+                    <span class="status-label {{ 'status-complete' if task.completed else 'status-pending' }}">
+                        {{ 'COMPLETED' if task.completed else 'IN PROGRESS' }}
+                    </span>
+                    <span class="task-date"
+                        ><i class="bi bi-calendar3"></i> {{ task.created_at.strftime('%d %b %Y') }}</span
+                    >
+                </div>
+                <h3 class="task-title">{{ task.title }}</h3>
+                {% if task.description %}
+                <p class="task-description">{{ task.description }}</p>
+                {% endif %}
+            </div>
+            <div class="task-actions">
+                <form action="{{ url_for('toggle_complete', task_id=task.id) }}" method="post">
+                    <button
+                        class="action-btn action-toggle"
+                        type="submit"
+                        aria-label="{{ 'Mark as pending' if task.completed else 'Mark as complete' }}"
+                    >
+                        <i class="bi {{ 'bi-arrow-counterclockwise' if task.completed else 'bi-check-lg' }}"></i>
+                        <span>{{ 'REOPEN' if task.completed else 'DONE' }}</span>
+                    </button>
+                </form>
+                <a
+                    class="action-btn action-edit"
+                    href="{{ url_for('edit_task', task_id=task.id) }}"
+                    aria-label="Edit task"
+                >
+                    <i class="bi bi-pencil-fill"></i><span>EDIT</span>
+                </a>
+                <form action="{{ url_for('delete_task', task_id=task.id) }}" method="post" class="delete-form">
+                    <button class="action-btn action-delete" type="submit" aria-label="Delete task">
+                        <i class="bi bi-trash3-fill"></i><span>DELETE</span>
+                    </button>
+                </form>
+            </div>
+        </article>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-art" aria-hidden="true"><span></span><span></span><span></span></div>
+            <p class="eyebrow">ZERO TASKS / FULL POTENTIAL</p>
+            <h3>NOTHING ON YOUR<br />PLATE. YET.</h3>
+            <button
+                class="brutal-btn brutal-btn-lime"
+                type="button"
+                data-bs-toggle="modal"
+                data-bs-target="#addTaskModal"
+            >
+                <i class="bi bi-plus-lg"></i> Add First Task
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<div class="modal fade" id="addTaskModal" tabindex="-1" aria-labelledby="addTaskModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form
+            class="modal-content brutal-modal needs-validation"
+            action="{{ url_for('add_task') }}"
+            method="post"
+            novalidate
+        >
+            <div class="modal-header brutal-modal-header">
+                <div>
+                    <p class="eyebrow">NEW ENTRY</p>
+                    <h2 class="modal-title" id="addTaskModalLabel">ADD A TASK</h2>
+                </div>
+                <button type="button" class="brutal-close" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="taskTitle">TASK TITLE <span>*</span></label>
+                    <input
+                        id="taskTitle"
+                        name="title"
+                        class="brutal-input"
+                        type="text"
+                        maxlength="200"
+                        required
+                        placeholder="WHAT NEEDS DOING?"
+                    />
+                    <div class="invalid-feedback">Please enter a task title.</div>
+                </div>
+                <div class="form-group">
+                    <label for="taskDescription">DESCRIPTION</label>
+                    <textarea
+                        id="taskDescription"
+                        name="description"
+                        class="brutal-input"
+                        rows="4"
+                        placeholder="ADD THE DETAILS..."
+                    ></textarea>
+                </div>
+            </div>
+            <div class="modal-footer brutal-modal-footer">
+                <button type="button" class="brutal-btn brutal-btn-white" data-bs-dismiss="modal">CANCEL</button>
+                <button type="submit" class="brutal-btn brutal-btn-lime"><i class="bi bi-plus-lg"></i> ADD TASK</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

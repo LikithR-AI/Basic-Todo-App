@@ -1,0 +1,43 @@
+{% extends "base.html" %} {% block title %}Edit Task — TaskFlow{% endblock %} {% block content %}
+<section class="edit-shell">
+    <a class="back-link" href="{{ url_for('index') }}"><i class="bi bi-arrow-left"></i> BACK TO BOARD</a>
+    <div class="edit-panel">
+        <div class="edit-heading">
+            <p class="eyebrow">TASK EDITOR / #{{ task.id }}</p>
+            <h1>REWRITE<br />THE PLAN.</h1>
+        </div>
+        <form
+            class="edit-form needs-validation"
+            action="{{ url_for('edit_task', task_id=task.id) }}"
+            method="post"
+            novalidate
+        >
+            <div class="form-group">
+                <label for="editTitle">TASK TITLE <span>*</span></label>
+                <input
+                    id="editTitle"
+                    name="title"
+                    class="brutal-input"
+                    type="text"
+                    maxlength="200"
+                    value="{{ task.title }}"
+                    required
+                />
+                <div class="invalid-feedback">Please enter a task title.</div>
+            </div>
+            <div class="form-group">
+                <label for="editDescription">DESCRIPTION</label>
+                <textarea id="editDescription" name="description" class="brutal-input" rows="7">
+{{ task.description or '' }}</textarea
+                >
+            </div>
+            <div class="edit-actions">
+                <a class="brutal-btn brutal-btn-white" href="{{ url_for('index') }}">CANCEL</a>
+                <button class="brutal-btn brutal-btn-lime" type="submit">
+                    <i class="bi bi-check2"></i> SAVE CHANGES
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

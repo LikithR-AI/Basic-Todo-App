@@ -1,0 +1,244 @@
+# UI UPGRADE: TASKFLOW — NEO-BRUTALIST DESIGN
+
+Act as a senior UI/UX designer and frontend developer.
+
+I already have a working Todo application called TaskFlow, built using:
+- HTML5
+- CSS3
+- Bootstrap 5
+- Bootstrap Icons
+- Vanilla JavaScript
+- Python Flask
+- SQLite
+
+Your task is to completely redesign the existing frontend using a **Neo-Brutalist / Modern Web Brutalism design system**.
+
+IMPORTANT: This is an existing working application. Upgrade its UI without breaking any existing backend functionality, routes, database models, form submissions, or CRUD operations.
+
+## 1. Design Direction
+
+Create a bold, experimental, modern Neo-Brutalist interface.
+
+Design inspiration:
+- Neo-Brutalism
+- Swiss editorial design
+- Raw typography
+- Geometric layouts
+- Asymmetric compositions
+- Bold visual hierarchy
+- High-contrast interfaces
+
+The interface should feel like a modern independent design studio product rather than a conventional Bootstrap template.
+
+## 2. Color Palette
+
+Use a controlled color palette:
+
+- Background: #F5F0E8 (warm off-white)
+- Primary: #DFFF00 (electric lime)
+- Secondary: #FF6B4A (coral orange)
+- Main text: #171717
+- Borders: #171717
+- Cards: #FFFFFF
+- Muted background: #E8E2D8
+
+Avoid excessive colors and gradients.
+
+## 3. Typography
+
+Use:
+- Space Grotesk for headings.
+- Inter for body text.
+- Bold and extra-bold typography.
+- Large oversized dashboard headings.
+- Uppercase section labels.
+- Strong typographic hierarchy.
+
+Use Google Fonts if appropriate.
+
+## 4. Layout and Dashboard
+
+### Header
+- TaskFlow branding with a bold geometric logo.
+- Navigation links.
+- Compact profile or user indicator.
+- Thick bottom border.
+- Minimal navigation.
+
+### Hero Section
+Create a visually striking dashboard introduction.
+
+Heading:
+"GET THINGS DONE."
+
+Supporting text:
+"Less planning. More doing."
+
+Include:
+- Current date.
+- A large task counter.
+- A prominent Add Task button.
+- Asymmetric grid composition.
+
+### Statistics Section
+
+Display three visually distinct statistic cards:
+
+1. TOTAL TASKS
+2. COMPLETED
+3. STILL TO DO
+
+Design requirements:
+- Thick 2px black borders.
+- Hard offset shadows.
+- Large numerical values.
+- Small uppercase labels.
+- Lime and coral accent backgrounds.
+
+### Task Management Section
+
+Create a structured task board.
+
+Include:
+- ALL TASKS
+- IN PROGRESS
+- COMPLETED
+
+Each task card must display:
+- Task title.
+- Description.
+- Creation date.
+- Completion status.
+- Edit action.
+- Delete action.
+- Complete/incomplete toggle.
+
+Use:
+- Square corners.
+- Thick black borders.
+- Hard shadows.
+- Bold labels.
+- Strong hover interactions.
+
+### Add Task Modal
+
+Redesign the Bootstrap modal using Neo-Brutalist styling.
+
+Include:
+- Bold heading.
+- Task title input.
+- Description textarea.
+- High-contrast submit button.
+- Thick borders.
+- Hard shadows.
+
+### Empty State
+
+When there are no tasks, show a creative empty state:
+
+"NOTHING ON YOUR PLATE. YET."
+
+Include a clear Add Task action.
+
+## 5. Neo-Brutalist Components
+
+Apply the following design principles consistently:
+
+- 2px or 3px solid black borders.
+- Border radius: 0px or very minimal.
+- Hard shadows such as 5px 5px 0px #171717.
+- No blurry shadows.
+- No glassmorphism.
+- No excessive gradients.
+- No generic rounded Bootstrap cards.
+- No excessive animations.
+- Use strong contrast.
+- Use geometric decorative elements.
+
+Buttons:
+- Bold uppercase text.
+- Black borders.
+- Hard shadows.
+- On hover, translate slightly down and right.
+- On active, remove the shadow to simulate a pressed button.
+
+Inputs:
+- Square corners.
+- Thick black borders.
+- Clear focus states.
+- Comfortable padding.
+- Strong placeholder contrast.
+
+## 6. Responsive Design
+
+Ensure the design works on:
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+On mobile:
+- Stack statistics cards.
+- Make task cards full width.
+- Prevent horizontal scrolling.
+- Keep buttons accessible.
+- Simplify navigation.
+- Maintain the brutalist visual identity.
+
+## 7. Technical Requirements
+
+- Continue using Bootstrap 5 for responsive utilities and layout where useful.
+- Override Bootstrap defaults through custom CSS.
+- Put all design styles in static/css/style.css.
+- Use static/js/script.js for frontend interactions.
+- Keep Flask and Jinja2 integration intact.
+- Preserve all existing form actions and HTTP methods.
+- Preserve all existing input names and IDs used by JavaScript.
+- Use url_for() for Flask URLs.
+- Ensure all existing CRUD features continue working.
+- Do not introduce React, Vue, Angular or other frameworks.
+- Do not replace the existing database.
+- Do not hardcode task data.
+
+## 8. Interaction Details
+
+Add subtle but expressive interactions:
+- Buttons move on hover.
+- Task cards lift slightly on hover.
+- Smooth transitions.
+- Checkbox completion animation.
+- Clear success and error notifications.
+- Modal opening and closing animations.
+- Distinct visual state for completed tasks.
+
+Keep animations fast and purposeful.
+
+## 9. Code Quality
+
+Before making changes:
+1. Inspect the existing project structure.
+2. Understand the existing Flask routes and Jinja2 templates.
+3. Identify all existing forms and their dependencies.
+4. Preserve the existing application functionality.
+
+After implementation:
+1. Test adding tasks.
+2. Test editing tasks.
+3. Test deleting tasks.
+4. Test completing and reopening tasks.
+5. Test task filters.
+6. Verify statistics update correctly.
+7. Verify mobile responsiveness.
+8. Fix any broken interactions.
+
+## 10. Final Goal
+
+Deliver a polished, visually distinctive Neo-Brutalist TaskFlow dashboard.
+
+The result should look like a professionally designed modern productivity application.
+
+Prioritize visual quality, usability, accessibility, consistency and working functionality.
+
+Do not merely change colors. Redesign the entire visual experience while preserving the original application architecture.
+
+Implement the changes directly in the existing project files.
